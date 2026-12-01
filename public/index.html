@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#182633">
+<meta name="description" content="An interactive criminal case document review workspace with source-linked timelines and on-device semantic search.">
+<title>Case Document Analyzer · Pooja Gnanavel</title>
+<link rel="stylesheet" href="./styles.css">
+<script type="module" src="./app.js"></script>
+</head>
+<body>
+<a class="skip" href="#workspace">Skip to case workspace</a>
+<header class="mast">
+<div class="wrap mast-inner">
+  <a class="brand" href="#"><span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i></span> Case Document Analyzer</a>
+  <a class="method-link" href="#method">Method &amp; privacy</a>
+</div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <p class="eyebrow">PORTFOLIO PROJECT · POOJA GNANAVEL</p>
+      <h1>AI-Powered Criminal<br class="desktop-break"> Case Document Analyzer</h1>
+      <p class="intro">Turn case files into a dated timeline and search for relevant passages. Every result points back to its source.</p>
+      <div class="hero-actions"><a class="primary" href="#challenge">Play the case</a><a class="hero-link" href="#workspace">Open case workspace</a></div>
+    </div>
+    <div class="illustration" aria-hidden="true">
+      <div class="paper back"></div><div class="paper middle"></div>
+      <div class="paper front">
+        <span class="paper-label">FICTIONAL CASE FILE</span>
+        <strong>Missing library laptop</strong>
+        <div class="paper-line"></div><div class="paper-line short"></div>
+        <div class="paper-find"><i></i><span>CCTV timestamp under review</span></div>
+        <div class="paper-line short"></div>
+      </div>
+    </div>
+  </div>
+</section>
+<section class="wrap challenge" id="challenge" aria-labelledby="challengeTitle">
+  <div class="challenge-intro">
+    <div><p class="eyebrow">FICTIONAL CHENNAI CASE</p><h2 id="challengeTitle">The missing library laptop</h2><p>A laptop is gone, a witness is unsure, and the camera clock may be off. Read the files and decide what the evidence supports.</p></div>
+    <a href="#workspace" class="text-button">Open full case workspace</a>
+  </div>
+  <div id="challengeGame"></div>
+</section>
+<section class="wrap workspace" id="workspace">
+  <div class="workspace-head">
+    <div><p class="eyebrow">REVIEW WORKSPACE</p><h2 id="caseTitle">Missing library laptop</h2><p id="caseLabel">Fictional Chennai case · 3 sample documents</p></div>
+    <div class="toolbar"><button id="paste" type="button" class="outline">Paste text</button><button id="upload" type="button" class="solid">Add files</button><input type="file" id="file" accept=".txt,.md,.pdf" multiple hidden></div>
+  </div>
+  <p class="inline-status" id="fileStatus" role="status"></p>
+  <div class="work-grid">
+    <aside class="documents" aria-label="Case documents">
+      <div class="side-heading"><h3>Documents</h3><span id="docCount"></span></div>
+      <p class="side-help">Text PDFs, TXT and Markdown. Up to 10 files per workspace.</p>
+      <div id="docList" class="doc-list"></div>
+      <button id="sample" type="button" class="text-button">Reload fictional case</button>
+      <button id="clear" type="button" class="text-button">Clear workspace</button>
+    </aside>
+    <section class="panel" aria-label="Document analysis">
+      <div class="tabs" role="group" aria-label="Analysis view">
+        <button type="button" data-view="timeline" aria-pressed="true">Timeline</button>
+        <button type="button" data-view="search" aria-pressed="false">Evidence search</button>
+        <button type="button" data-view="review" aria-pressed="false">Review cues</button>
+      </div>
+      <div class="panel-body" id="timeline">
+        <div class="panel-heading"><div><h3>Case timeline</h3><p>Dated passages, ordered oldest to newest. Each entry preserves the source wording.</p></div><button id="export" class="outline compact" type="button">Export notes</button></div>
+        <div id="timelineList"></div>
+      </div>
+      <div class="panel-body" id="search" hidden>
+        <div class="panel-heading"><div><h3>Find evidence passages</h3><p>Ask a question to find relevant excerpts across all documents.</p></div></div>
+        <form id="searchForm">
+          <label for="query" class="sr-only">Search question</label>
+          <div class="search-row"><input id="query" type="search" required maxlength="250" placeholder="What could the security recording show?"><button class="solid" type="submit">Search</button></div>
+          <fieldset class="search-mode"><legend>Search method</legend><label><input type="radio" name="mode" value="semantic" checked> AI meaning search</label><label><input type="radio" name="mode" value="keyword"> Keyword search</label></fieldset>
+        </form>
+        <div id="suggestions" class="suggestions"><button type="button">What could the security recording show?</button><button type="button">When was the laptop last seen?</button></div>
+        <p id="searchStatus" class="inline-status" role="status">The first AI search downloads the model. Search and indexing run in your browser.</p>
+        <div id="results"></div>
+      </div>
+      <div class="panel-body" id="review" hidden>
+        <div class="panel-heading"><div><h3>Passages to review</h3><p>Language cues surface uncertainty, missing material, and follow-up actions for a closer read.</p></div></div>
+        <div id="reviewList"></div>
+      </div>
+    </section>
+  </div>
+</section>
+<section class="method" id="method"><div class="wrap">
+  <p class="eyebrow">METHOD &amp; PRIVACY</p><h2>How the review works</h2>
+  <div class="method-grid">
+    <article><h3>Source-first extraction</h3><p>The app splits text into cited passages. Explicit dates feed the timeline. Phrase rules identify review cues. PDF citations include a page number and text citations refer to passages.</p></article>
+    <article><h3>On-device AI search</h3><p>MiniLM converts each passage and your question into vectors. The search ranks passages by cosine similarity and returns excerpts you can verify. <a href="https://huggingface.co/Xenova/all-MiniLM-L6-v2" target="_blank" rel="noopener">Model card</a></p></article>
+    <article><h3>Workspace privacy</h3><p>Files and questions stay in browser memory. External requests fetch the model, runtime, and PDF library. Refreshing the page clears your files. The analyzer works with English text and text-based PDFs.</p></article>
+  </div>
+</div></section>
+</main>
+<footer><div class="wrap footer-inner"><strong>Case Document Analyzer</strong><span>Pooja Gnanavel · Portfolio project</span></div></footer>
+<dialog id="pasteDialog"><form id="pasteForm"><div class="dialog-head"><h2>Add document text</h2><button class="outline compact" type="button" data-close="pasteDialog">Close</button></div><label>Document title<input id="pasteName" required maxlength="100" placeholder="Witness statement"></label><label>Document text<textarea id="pasteText" required maxlength="100000" rows="11" placeholder="Paste the source text here"></textarea></label><button class="solid" type="submit">Add document</button></form></dialog>
+<dialog id="sourceDialog"><div class="dialog-head"><div><p class="eyebrow" id="sourceLabel"></p><h2 id="sourceTitle">Source document</h2></div><button class="outline compact" type="button" data-close="sourceDialog">Close</button></div><div id="sourceBody" class="source-body"></div></dialog>
+<dialog id="replaceDialog"><form method="dialog"><div class="dialog-head"><h2 id="replaceTitle"></h2><button class="outline compact" type="submit" value="cancel">Cancel</button></div><p id="replaceText"></p><button class="solid" type="submit" value="confirm">Continue</button></form></dialog>
+</body>
+</html>
